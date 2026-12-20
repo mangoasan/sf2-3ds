@@ -1,0 +1,48 @@
+# Never commit copyrighted game files or archives
+*.apk
+*.obb
+*.xapk
+*.dz
+*.sf2
+*.mp3
+*.ogg
+*.wav
+*.png
+*.jpg
+*.jpeg
+/input/
+/assets/
+/romfs/
+/sf2/
+
+# Never commit build artifacts or compiled binaries
+/build/
+/out/
+/dist/
+*.3dsx
+*.cia
+*.elf
+*.smdh
+*.o
+*.d
+*.a
+*.so
+*.dylib
+*.exe
+
+# Local toolchains, emulators, and private notes
+/.tools/
+/reference/
+/docs/recovery/
+/scratch/
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+*.log
