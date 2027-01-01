@@ -108,6 +108,12 @@ See [ROADMAP.md](ROADMAP.md) for the complete milestone checklist.
 
 ---
 
+## Support the Project
+
+This port is completely free and open-source. If you enjoy playing *Shadow Fight 2* on your 3DS and want to support future updates and ports, you can buy me a coffee on **[Ko-fi](https://ko-fi.com/asinus)**.
+
+---
+
 ## Feedback & Community
 
 - Have a question or suggestion? Open a topic in **Discussions** or **Issues**.
