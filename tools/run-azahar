@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+app="$project_dir/.tools/azahar/azahar-macos-arm64-2127.1/Azahar.app/Contents/MacOS/azahar"
+azahar_data="$project_dir/.tools/azahar-user"
+
+if [ "${1:-}" = --build ]; then
+    shift
+    "$project_dir/tools/build-3ds"
+fi
+
+mkdir -p "$azahar_data/share/azahar-emu"
+if [ "$#" -eq 0 ]; then
+    if [ ! -f "$project_dir/build/3ds-probe.3dsx" ]; then
+        printf '%s\n' 'Сборка ещё не создана. Запусти ./tools/run-azahar --build.' >&2
+        exit 1
+    fi
+    set -- "$project_dir/build/3ds-probe.3dsx"
+fi
+# Detached: with a parent other than launchd the frontend opens a modal warning.
+XDG_DATA_HOME="$azahar_data/share" XDG_CONFIG_HOME="$azahar_data/config" \
+    XDG_CACHE_HOME="$azahar_data/cache" nohup "$app" "$@" </dev/null >"$azahar_data/azahar.log" 2>&1 &
+printf 'Azahar: %s (журнал %s)\n' "$!" "$azahar_data/azahar.log"

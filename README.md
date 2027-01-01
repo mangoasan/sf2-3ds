@@ -1,15 +1,13 @@
-# Shadow Fight 2 — Native Nintendo 3DS Port
+# Shadow Fight 2 — Native Nintendo 3DS Port (`v1.0`)
 
-An unofficial, fan-made **native C/C++ port** of *Shadow Fight 2* (targeting `v1.9.38` with an optional **Special Edition** offline economy mode) built for the Nintendo 3DS family of systems — running at **60 FPS on Old 3DS and New 3DS**, with **stereoscopic 3D** support.
+An unofficial, fan-made **native C/C++ port** of *Shadow Fight 2* (`v1.9.38` / `versionCode 1000109`, with an optional offline **Special Edition** economy mode) built for the Nintendo 3DS family of systems — running at **60 FPS on Old 3DS and New 3DS**, with full **stereoscopic 3D** support and **all 7 Acts + Interlude + Titan**.
 
 > [!IMPORTANT]
-> **No copyrighted game assets are included in this repository.**
-> This project contains zero artwork, audio, animations, XML data, or proprietary binaries from Nekki. Public releases will distribute only clean port binaries and a PC asset packer that extracts and converts data from your own legally obtained *Shadow Fight 2* `v1.9.38` APK.
+> **No copyrighted game assets are included in this repository or its releases.**
+> This project contains zero artwork, audio, animations, XML data, or proprietary binaries from Nekki. Releases distribute only the clean universal port binary and a standalone PC asset builder that extracts and converts data from your own legally obtained *Shadow Fight 2* `v1.9.38` (`armeabi-v7a`) APK.
 
-> [!NOTE]
-> **Current Status: Work in Progress (Pre-Beta)**
-> Acts I and II are playable on real Old 3DS hardware at 60 FPS. The next milestone before the first public beta (`v0.1-beta`) is separating packed game data onto the SD card, finishing Eclipse Mode, and shipping a one-click PC asset packer.
-> **Star** this repository or click **Watch -> Custom -> Releases** to get notified when the first public beta drops!
+> [!TIP]
+> **`v1.0` is out now!** Download the standalone builder for **Windows**, **macOS**, or **Linux** from the **[Releases](https://github.com/mangoasan/sf2-3ds/releases/latest)** page — no compiler or Python setup required.
 
 ---
 
@@ -17,77 +15,103 @@ An unofficial, fan-made **native C/C++ port** of *Shadow Fight 2* (targeting `v1
 
 | Property | Status |
 | :--- | :--- |
+| **Release** | **`v1.0`** (Full Single-Player Campaign) |
 | **Type** | Native C/C++ port (not an Android emulator) |
 | **Supported Hardware** | Old 3DS / Old 3DS XL / Old 2DS & New 3DS / New 3DS XL / New 2DS XL |
-| **Performance** | Locked **60 FPS** on Old 3DS and New 3DS |
-| **Stereoscopic 3D** | Supported (depth on multi-layer backgrounds, crisp screen-plane UI/text) |
-| **Playable Content** | Intro, full menus, weapon shop, **Act I (Lynx)** & **Act II (Hermit)** |
-| **Economy Modes** | Classic `1.9.38` or offline **Special Edition** (no ads, no energy timers) |
-| **Planned Formats** | `.3dsx` (Homebrew Launcher) and `.cia` (Home Menu) |
+| **Performance** | **~60 FPS** on Old 3DS (fits in 31 MiB heap) and New 3DS |
+| **Stereoscopic 3D** | Full 3D depth on arenas, VS screens, and maps; crisp screen-plane HUD/text |
+| **Playable Content** | **Acts I–VII**, **Interlude**, **Gates of Shadows**, **Titan** (ending & credits), **Eclipse Mode**, **Ascension**, **Forge**, **Achievements** |
+| **Languages** | All **12 original languages** (`EN, RU, DE, FR, ES, IT, PT, TR, JP, KR, ZH-CN, ZH-TW`, including CJK) |
+| **Economy Modes** | Classic `1.9.38` or offline **Special Edition** (exact SE 3.0.9 rewards, no ads, no energy timers) |
+| **Formats** | All-in-one **`.cia`** (HOME Menu, 3D banner + stereo koto audio) and **`.3dsx`** (Homebrew Launcher) with shared saves |
 | **License** | GNU General Public License v3.0 (GPL-3.0) |
 
 ---
 
 ## Key Features
 
-- **True 60 FPS on Old 3DS:** Written in native C/C++ specifically optimized for the 3DS CPU/GPU (ARM11 / PICA200), keeping smooth frame pacing in fights, menus, and the armory without requiring a New 3DS.
-- **Stereoscopic 3D:** Multi-layered arena backgrounds and map scenery render with stereoscopic depth, while HUD elements, dialogs, and text stay on the screen plane for comfortable reading.
-- **Complete Game Shell:** Working intro, interactive world map, quest dialogs, achievements, save system, and armory with smooth weapon/armor try-on animations.
-- **Physical Controls & Dual-Screen UI:** Designed for 3DS buttons and dual screens rather than touchscreen-only mobile controls.
-- **Offline Special Edition Mode:** Optional built-in Special Edition economy (exact ruby/coin rewards, zero ads, zero energy limits, zero online nag screens), plus the ability to play with classic `1.9.38` progression.
-- **Compact Asset Packing:** Game data is compressed with LZMA2 (~104 MB total) with zero noticeable stutter during gameplay.
+- **True 60 FPS on Old & New 3DS:** Written in native C/C++ optimized for ARM11 / PICA200, tested on real Old 3DS and New 3DS hardware.
+- **Full Single-Player Campaign (Acts I–VII + Titan):** Every act, bodyguard, boss, tournament, survival, challenge, Gates of Shadows, Interlude, and Titan through the ending and credits.
+- **Eclipse Mode, Ascension & Forge:** Boss rematches with boss weapon drops, shadow energy orbs, weapon/armor enchantments, Monk set & Ascension wheel, perks, achievements, and a built-in Cheats menu.
+- **Stereoscopic 3D & Dual-Screen UI:** Multi-layered arena parallax and 3D VS screens, native touch-friendly bottom screen bar, and a built-in **Nintendo 3DS Controls** diagram inside Settings.
+- **Native 3DS HOME Menu Integration:** Clean 16-slot SMDH icon, stacked 3D CGFX banner (`SHADOW FIGHT 2`), and stereo koto audio (`win.wav`), generated locally from your own APK.
+- **12 Languages + CJK:** Full localization with crisp 1:1 fonts for Latin/Cyrillic and multi-sheet `GPU_A4` fonts for Japanese, Korean, Simplified Chinese, and Traditional Chinese.
+- **Shared Save File:** Both `.cia` and `.3dsx` read and write the same save file at `sdmc:/3ds/sf2/save.sf2`.
+
+---
+
+## Controls
+
+| Button | Battle | Menus & Shop |
+| :--- | :--- | :--- |
+| **Circle Pad / D-Pad** | Move, jump, crouch, roll, directional combos | Navigate |
+| **A** | Punch / Weapon | Confirm / Buy |
+| **B** | Kick | Back |
+| **X** | Magic | Equip / Try On weapon |
+| **Y** | Ranged weapon | Switch currency (Coins / Rubies) |
+| **L / R** | — | Switch tabs |
+| **START** | Pause | Open side menu |
+| **SELECT** | Toggle FPS / performance overlay | — |
+| **Touchscreen** | Pause & Magic ring | Full touch navigation |
+
+---
+
+## Installation (`v1.0`)
+
+You do **not** need to compile any C/C++ code or install Python manually. Everything is bundled in the standalone PC builder:
+
+1. **Download the builder for your OS** from **[GitHub Releases](https://github.com/mangoasan/sf2-3ds/releases/latest)**:
+   - **Windows x64:** `SF2-3DS-Extractor-Windows-x64.zip`
+   - **macOS (Apple Silicon):** `SF2-3DS-Extractor-macOS-arm64.zip`
+   - **Linux x64:** `SF2-3DS-Extractor-Linux-x64.tar.gz` *(requires `glibc 2.38+`, e.g. Ubuntu 24.04+, Debian 13+, Fedora 39+, Arch)*
+2. **Unzip and launch:**
+   - **Windows:** double-click `Run_Windows.bat` *(if Windows SmartScreen warns about an unsigned script, click **More info → Run anyway**)*
+   - **macOS:** double-click `Run_macOS.command`
+   - **Linux:** run `./Run_Linux.sh`
+3. **Select your Shadow Fight 2 `v1.9.38` (`versionCode 1000109`, `armeabi-v7a`) APK:**
+   - **Automatic mode (default):** the builder verifies your APK, automatically downloads the official 1.9.38 Act 2–7 `.dz` packs (~230 MB) from Nekki's servers with resume support, verifies every pack against its exact SHA-256 checksum, and cleans up temporary caches automatically when done.
+   - **Local packs mode (optional):** you can also select your own local `.zip`, `.obb`, or folder containing the `.dz` packs.
+4. **Copy to your 3DS and play:**
+   - **`.cia` (recommended):** install the generated `ShadowFight2.cia` (~270 MB all-in-one) via **FBI** — all game data is embedded inside.
+   - **`.3dsx` (Homebrew Launcher):** copy the generated `sd_card/` folder to the root of your 3DS SD card (`sdmc:/3ds/ShadowFight2/ShadowFight2.3dsx` + `sdmc:/3ds/sf2/data/`).
 
 ---
 
 ## Development Progress
 
-See [ROADMAP.md](ROADMAP.md) for the full milestone breakdown.
+See [ROADMAP.md](ROADMAP.md) for the complete milestone checklist.
 
 | Component | Status | Notes |
 | :--- | :---: | :--- |
-| Native 3DS Engine & Combat Loop | Done | 60 FPS on Old & New 3DS, physics, perks, AI, audio mixer |
-| Menus, World Map & Armory | Done | Full shop, smooth try-on blending, profile, settings |
-| Special Edition Economy Mode | Done | Exact ruby/coin reward tables, offline progression |
-| Act I — Lynx (Bodyguards + Boss) | Done | Playable start to finish, including transition to Act II |
-| Act II — Hermit (Bodyguards + Boss) | Done | Playable start to finish |
-| Eclipse Mode | In Progress | Engine quest/reward support implemented; battle packs next |
-| SD-Card Asset Loading & PC Packer | In Progress | Required for legal public beta (`v0.1-beta`) |
-| Acts III & IV — Butcher & Wasp | Planned | Next content milestone after Eclipse + Packer |
-| Acts V & VI — Widow & Shogun | Planned | Including Gates of Shadows / Interlude |
-| Act VII — Titan & `v1.0` Polish | Planned | Final act, 3D Home Menu banner/jingle, full release |
+| Native 3DS Engine & Combat Loop | Done | ~60 FPS on Old & New 3DS, physics, perks, AI, audio mixer |
+| Menus, World Map, Armory & Forge | Done | Smooth try-on animations, enchantments, achievements, 12 languages |
+| Special Edition Economy Mode | Done | Exact SE 3.0.9 ruby/coin reward tables, offline progression |
+| Acts I–VI + Interlude + Gates of Shadows | Done | Lynx, Hermit, Butcher, Wasp, Widow, Shogun — all playable start to finish |
+| Eclipse Mode & Ascension | Done | Boss rematches, boss weapons, Monk set & Ascension wheel |
+| Act VII — Titan & Ending | Done | Full final chapter, bodyguards, Titan boss fight, ending & credits |
+| Standalone PC Builder & `v1.0` Release | Done | Windows / macOS / Linux builders, 3D banner + stereo audio, `.cia` & `.3dsx` |
 
 ---
 
-## How Installation Will Work (Public Beta)
+## Limitations (`v1.0`)
 
-To keep the project 100% legal and easy to install without requiring any compiler toolchain:
-
-1. **Download the release** from the GitHub **Releases** tab once `v0.1-beta` is live:
-   - Clean port binary (`.3dsx` or `.cia`, ~1–3 MB — code only).
-   - One-click PC Asset Packer (`Windows` / `macOS` / `Linux`).
-2. **Prepare game data on your PC:**
-   - Provide your own legally obtained **Shadow Fight 2 `v1.9.38` (`armeabi-v7a`) APK** to the packer.
-   - The tool verifies the APK, converts and packs the assets into a ready-to-use `sf2/` folder.
-3. **Copy to your 3DS SD card and play:**
-   - Place the generated `sf2/` folder on your SD card (e.g. `sdmc:/3ds/sf2/`).
-   - Launch via Homebrew Launcher (`.3dsx`) or install the `.cia` with FBI.
-
-Future updates will only require replacing the small `.3dsx`/`.cia` binary — no need to repack the game assets for every patch.
+- Offline single-player port only (no online Underworld Raids or Clans).
+- Linux x64 prebuilt `bannertool` / `makerom` require `glibc 2.38+`.
 
 ---
 
 ## Development & Transparency
 
-- The port is a clean-room native C/C++ implementation built and verified against the behavior of *Shadow Fight 2* `v1.9.38`.
-- **AI Disclosure:** AI coding assistants are used during development for parts of the C/C++ implementation, tooling, and debugging, with all builds verified and tested on real Old 3DS / New 3DS hardware and automated checks.
-- **Source Code:** Clean source code (`engine/`, `fighter/`, and the standalone asset packer) will be published alongside the first public beta once SD-card asset separation is complete.
+- The port is a native C/C++ reimplementation (`engine/`, `fighter/`, `extractor/`, `tools/`) verified against *Shadow Fight 2* `v1.9.38` behavior and tested on real Old 3DS / New 3DS hardware.
+- **AI Disclosure:** AI coding assistants were used extensively during development for ARM reverse-engineering verification, C/C++ engine implementation, asset tooling, and automated testing. All source code is public in this repository under GPL-3.0.
+- Uses official open-source 3DS packaging tools: `makerom` (Project_CTR), `bannertool`, and `dzip-cli`.
 
 ---
 
 ## Feedback & Community
 
 - Have a question or suggestion? Open a topic in **Discussions** or **Issues**.
-- Found a bug once betas are out? Use the **Bug Report** or **Hardware Test Report** issue templates and include your 3DS model.
+- Found a bug? Use the **Bug Report** or **Hardware Test Report** issue templates and include your 3DS model (Old/New 3DS/2DS) and format (`.cia`/`.3dsx`).
 - Please do **not** post links to APKs, ROMs, or copyrighted game files anywhere in Issues or Discussions — they will be removed immediately.
 
 ---

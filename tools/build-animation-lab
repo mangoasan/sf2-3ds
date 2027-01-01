@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+build_dir=$(mktemp -d /tmp/sf2-animation-lab.XXXXXXXX)
+trap 'rm -rf "$build_dir"' EXIT
+cp -R "$project_dir/lab/." "$build_dir/"
+cp -R "$project_dir/engine" "$build_dir/engine"
+"$project_dir/.tools/python/bin/python" "$project_dir/tools/prepare-animation-lab.py" "$build_dir"
+sdk=${DEVKITPRO:-/opt/devkitpro}
+if [ -x "$sdk/devkitARM/bin/arm-none-eabi-g++" ]; then
+    DEVKITPRO="$sdk" DEVKITARM="$sdk/devkitARM" make -C "$build_dir"
+else
+    if ! command -v docker >/dev/null && [ -x /Applications/Docker.app/Contents/Resources/bin/docker ]; then
+        PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
+        export PATH
+    fi
+    image=devkitpro/devkitarm@sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
+    docker run --rm --network none -v "$build_dir:/work" -w /work "$image" make
+fi
+mkdir -p "$project_dir/build/animation-lab"
+cp "$build_dir"/sf2-animation-lab.* "$build_dir/assets-manifest.json" "$project_dir/build/animation-lab/"
+printf 'Проверка оригинальных анимаций 3DS: %s\n' "$project_dir/build/animation-lab/sf2-animation-lab.3dsx"

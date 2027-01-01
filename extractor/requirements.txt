@@ -1,0 +1,4 @@
+Pillow>=10.0.0
+unicorn>=2.0.1
+pyelftools>=0.30
+imageio-ffmpeg>=0.5.1

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+JAVA_HOME="$project_dir/.tools/jdk-25.0.5.1+2/Contents/Home"
+PATH="$JAVA_HOME/bin:$PATH"
+ghidra_home="$project_dir/.tools/ghidra-user"
+mkdir -p "$ghidra_home"
+JDK_JAVA_OPTIONS="${JDK_JAVA_OPTIONS:+$JDK_JAVA_OPTIONS }-Duser.home=\"$ghidra_home\""
+export JAVA_HOME PATH JDK_JAVA_OPTIONS
+
+ghidra="$project_dir/.tools/ghidra_12.2_PUBLIC"
+if [ "${1:-}" = --headless ]; then
+    shift
+    exec "$ghidra/support/analyzeHeadless" "$@"
+fi
+exec "$ghidra/ghidraRun" "$@"

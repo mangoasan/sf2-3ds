@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+build_dir=$(mktemp -d /tmp/sf2-animation.XXXXXXXX)
+trap 'rm -rf "$build_dir"' EXIT
+cp -R "$project_dir/engine/." "$build_dir/"
+sdk=${DEVKITPRO:-/opt/devkitpro}
+if [ -x "$sdk/devkitARM/bin/arm-none-eabi-gcc" ]; then
+    DEVKITARM="$sdk/devkitARM" make -C "$build_dir"
+else
+    if ! command -v docker >/dev/null && [ -x /Applications/Docker.app/Contents/Resources/bin/docker ]; then
+        PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
+        export PATH
+    fi
+    if ! command -v docker >/dev/null || ! docker info >/dev/null 2>&1; then
+        printf '%s\n' 'Запусти Docker Desktop или установи devkitARM.' >&2
+        exit 1
+    fi
+    image=devkitpro/devkitarm@sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
+    docker run --rm --network none -v "$build_dir:/work" -w /work "$image" make
+fi
+mkdir -p "$project_dir/build/recovery/armv6k"
+cp "$build_dir"/out/* "$project_dir/build/recovery/armv6k/"
+printf 'ARMv6K-модуль: %s\n' "$project_dir/build/recovery/armv6k/libsf2-animation.a"
+printf 'ARMv6K-движок: %s\n' "$project_dir/build/recovery/armv6k/libsf2-engine.a"

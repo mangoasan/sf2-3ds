@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+build_dir=$(mktemp -d /tmp/3ds-probe.XXXXXXXX)
+trap 'rm -rf "$build_dir"' EXIT
+cp -R "$project_dir/probe/." "$build_dir/"
+
+sdk=${DEVKITPRO:-/opt/devkitpro}
+if [ -x "$sdk/devkitARM/bin/arm-none-eabi-g++" ] && [ -x "$sdk/tools/bin/3dsxtool" ]; then
+    ln -s "$sdk" "$build_dir/sdk"
+    DEVKITPRO="$build_dir/sdk" DEVKITARM="$build_dir/sdk/devkitARM" make -C "$build_dir"
+else
+    if ! command -v docker >/dev/null && [ -x /Applications/Docker.app/Contents/Resources/bin/docker ]; then
+        PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
+        export PATH
+    fi
+    if ! command -v docker >/dev/null || ! docker info >/dev/null 2>&1; then
+        printf '%s\n' 'Для сборки запусти Docker Desktop или установи devkitPro с пакетом 3ds-dev.' >&2
+        exit 1
+    fi
+    image=devkitpro/devkitarm@sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
+    docker run --rm --network none -v "$build_dir:/work" -w /work "$image" make
+fi
+
+mkdir -p "$project_dir/build"
+cp "$build_dir/3ds-probe.3dsx" "$build_dir/3ds-probe.elf" "$project_dir/build/"
+printf 'Сборка: %s\n' "$project_dir/build/3ds-probe.3dsx"

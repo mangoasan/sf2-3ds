@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+game="$project_dir/input/marmalade-1.9.38"
+projects="$project_dir/input/ghidra-projects"
+mkdir -p "$projects"
+if [ ! -f "$game/ShadowFight2.elf" ]; then
+    printf '%s\n' 'Сначала подготовь APK и ShadowFight2.elf по README.md.' >&2
+    exit 1
+fi
+if [ -f "$projects/sf2-1.9.38.gpr" ]; then
+    set -- -process ShadowFight2.elf
+else
+    set -- -import "$game/ShadowFight2.elf" -processor ARM:LE:32:v7
+fi
+"$project_dir/tools/run-ghidra" --headless "$projects" sf2-1.9.38 "$@" \
+    -scriptPath "$project_dir/tools/ghidra" -preScript PrepareSF2.java \
+    -postScript ExportSF2.java "$game/decompiled" \
+    -postScript MapSF2.java "$game/decompiled" \
+    -analysisTimeoutPerFile 600 -max-cpu 4 > "$game/full-analysis.log" 2>&1
+if ! grep -q 'EXPORT COMPLETE' "$game/full-analysis.log" || ! grep -q 'MAP COMPLETE' "$game/full-analysis.log"; then
+    printf 'Выгрузка не завершилась. Журнал: %s\n' "$game/full-analysis.log" >&2
+    exit 1
+fi
+printf 'Функции и ссылки: %s\n' "$game/decompiled"

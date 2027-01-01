@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+build_dir=$(mktemp -d /tmp/sf2-fighter-preview.XXXXXXXX)
+trap 'rm -rf "$build_dir"' EXIT
+cp -R "$project_dir/fighter/." "$build_dir/"
+cp -R "$project_dir/engine" "$build_dir/engine"
+"$project_dir/.tools/python/bin/python" "$project_dir/tools/prepare-fighter-preview.py" "$build_dir"
+# The pictures of the locations in formats of the GPU, so that a location fits into its video memory.
+"$project_dir/.tools/python/bin/python" "$project_dir/tools/sf2_scene_formats.py" "$build_dir" > "$build_dir/formats.json"
+# The same bytes once, everything zlib-packed in blocks of 64 KiB (fighter/source/packed_file.h, data_file.h): 395 MB were too many.
+"$project_dir/.tools/python/bin/python" "$project_dir/tools/sf2_packed_files.py" "$build_dir" > "$build_dir/packed.json"
+sdk=${DEVKITPRO:-/opt/devkitpro}
+if [ -x "$sdk/devkitARM/bin/arm-none-eabi-g++" ]; then
+    DEVKITPRO="$sdk" DEVKITARM="$sdk/devkitARM" make -C "$build_dir"
+else
+    if ! command -v docker >/dev/null && [ -x /Applications/Docker.app/Contents/Resources/bin/docker ]; then
+        PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
+        export PATH
+    fi
+    image=devkitpro/devkitarm@sha256:116afba8df8453961de2936ffab20dd441edf4d682856c1ec8b0e53d7ed0bbf5
+    docker run --rm --network none -v "$build_dir:/work" -w /work "$image" make
+fi
+mkdir -p "$project_dir/build/fighter-preview"
+cp "$build_dir"/sf2-fighter-preview.* "$build_dir/assets-manifest.json" "$build_dir/packed.json" "$project_dir/build/fighter-preview/"
+# Objects of the engine modules: the incremental matrix compares them instead of the whole ELF.
+rm -rf "$project_dir/build/fighter-preview/obj"
+cp -R "$build_dir/obj" "$project_dir/build/fighter-preview/obj"
+printf '3DS fighter preview (PICA200): %s\n' "$project_dir/build/fighter-preview/sf2-fighter-preview.3dsx"

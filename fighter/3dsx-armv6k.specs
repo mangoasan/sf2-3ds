@@ -1,0 +1,9 @@
+# devkitARM r68 3dsx.specs links sync-dmb.specs (ARMv7 DMB encoding).
+# Keep its CRT/link settings but select the SDK's ARM11 CP15 barrier.
+%include <sync-cp15dmb.specs>
+
+*link:
++ -T 3dsx.ld%s -d --emit-relocs --use-blx --gc-sections
+
+*startfile:
+3dsx_crt0%O%s crti%O%s crtbegin%O%s

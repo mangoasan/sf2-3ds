@@ -1,0 +1,21 @@
+; Flat figures: x, y of the model and a place in the texture of the disc. view: x scale, y scale, x, y on the screen of 400 x 240.
+.fvec projection[4], view
+.constf ones(1.0, 1.0, 0.0, 0.5)
+.constf short(0.000030518509, 0.000030518509, 0.0, 1.0)
+.out outpos position
+.out outtc0 texcoord0
+.in inpos
+.in intex
+.entry main
+.proc main
+    mul r0.xy, view.xy, inpos.xy
+    add r0.xy, view.zw, r0.xy
+    mov r0.zw, ones.xxzx
+    mul r1, short, intex
+    dp4 outpos.x, projection[0], r0
+    dp4 outpos.y, projection[1], r0
+    dp4 outpos.z, projection[2], r0
+    dp4 outpos.w, projection[3], r0
+    mov outtc0, r1
+    end
+.end
