@@ -22,7 +22,7 @@ An unofficial, fan-made **native C/C++ port** of *Shadow Fight 2* (`v1.9.38` / `
 | **Stereoscopic 3D** | Full 3D depth on arenas, VS screens, and maps; crisp screen-plane HUD/text |
 | **Playable Content** | **Acts I–VII**, **Interlude**, **Gates of Shadows**, **Titan** (ending & credits), **Eclipse Mode**, **Ascension**, **Forge**, **Achievements** |
 | **Languages** | All **12 original languages** (`EN, RU, DE, FR, ES, IT, PT, TR, JP, KR, ZH-CN, ZH-TW`, including CJK) |
-| **Economy Modes** | Classic `1.9.38` or offline **Special Edition** (exact SE 3.0.9 rewards, no ads, no energy timers) |
+| **Economy Modes** | Classic `1.9.38` or offline **Special Edition** (exact SE rewards) |
 | **Formats** | All-in-one **`.cia`** (HOME Menu, 3D banner + stereo koto audio) and **`.3dsx`** (Homebrew Launcher) with shared saves |
 | **License** | GNU General Public License v3.0 (GPL-3.0) |
 
