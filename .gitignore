@@ -10,6 +10,7 @@
 *.png
 *.jpg
 *.jpeg
+!docs/screenshots/*.png
 /input/
 /assets/
 /romfs/

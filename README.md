@@ -2,6 +2,10 @@
 
 An unofficial, fan-made **native C/C++ port** of *Shadow Fight 2* (`v1.9.38` / `versionCode 1000109`, with an optional offline **Special Edition** economy mode) built for the Nintendo 3DS family of systems — running at **60 FPS on Old 3DS and New 3DS**, with full **stereoscopic 3D** support and **all 7 Acts + Interlude + Titan**.
 
+<p align="center">
+  <img src="docs/screenshots/hermit-battle.png" alt="Shadow Fight 2 on Nintendo 3DS — Shadow vs Hermit" width="760">
+</p>
+
 > [!IMPORTANT]
 > **No copyrighted game assets are included in this repository or its releases.**
 > This project contains zero artwork, audio, animations, XML data, or proprietary binaries from Nekki. Releases distribute only the clean universal port binary and a standalone PC asset builder that extracts and converts data from your own legally obtained *Shadow Fight 2* `v1.9.38` (`armeabi-v7a`) APK.
@@ -40,7 +44,21 @@ An unofficial, fan-made **native C/C++ port** of *Shadow Fight 2* (`v1.9.38` / `
 
 ---
 
+## World Map
+
+<p align="center">
+  <img src="docs/screenshots/world-map.png" alt="Shadow Fight 2 on Nintendo 3DS — Act II World Map" width="760">
+</p>
+
+---
+
 ## Controls
+
+The port includes a built-in Nintendo 3DS controls diagram right inside **Settings → Controls**:
+
+| Battle Controls | Menu Controls |
+| :---: | :---: |
+| ![Battle Controls](docs/screenshots/controls-battle.png) | ![Menu Controls](docs/screenshots/controls-menu.png) |
 
 | Button | Battle | Menus & Shop |
 | :--- | :--- | :--- |
